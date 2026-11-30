@@ -202,6 +202,25 @@ pattern matches nothing and reads as a failed check when nothing is wrong.
 
 Then the post-deploy checks in `docs/DEPLOY.md`.
 
+Once they pass, delete the head branch of every pull request this release
+shipped, right away, on GitHub and locally. A branch of a pull request merged
+without a version bump goes here too, with the release that ships it:
+
+```bash
+git fetch --prune
+gh pr view <number> --json state,headRefName,headRefOid   # MERGED
+git rev-parse origin/<branch>        # must equal headRefOid
+git push origin --delete <branch>
+git branch -D <branch>               # if it exists locally
+git fetch --prune
+git branch -r                        # only origin/main (and HEAD)
+```
+
+Pull requests are squash-merged, so `git log origin/main..<branch>` lists
+commits even when everything is on `main`: the check is that the branch tip is
+the head the pull request merged. A tip that differs holds commits pushed after
+the merge: stop and ask, never delete it.
+
 ## 10. MCP Registry (registry.modelcontextprotocol.io)
 
 The server is listed as `build.swapi/star-wars`, published from the repo-root
