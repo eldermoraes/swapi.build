@@ -33,6 +33,13 @@ behind Caddy), with DNS-only records on Cloudflare. Also serves an MCP server
    `www.swapi.build`. Manual fallback: `docs/DEPLOY.md`, "Updating the version
    on the host".
 10. **Post-deploy verification** — step 9 of `docs/RELEASE.md`.
+11. **Delete the branch** — as soon as the post-deploy verification passes,
+    delete the head branch of every pull request that release shipped, on
+    GitHub and locally (`docs/RELEASE.md`, step 9). A pull request merged
+    without a version bump is not in production yet: its branch goes when
+    the release that ships it is verified. A closed, unmerged pull request's
+    branch is deleted when it is closed. Never delete a branch whose tip is not
+    the head its pull request merged.
 
 ## Non-negotiable facts
 
